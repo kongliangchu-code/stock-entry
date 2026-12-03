@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股选股终端 · 入口</title>
+<style>
+:root{--bg:#0a0d12;--panel:#11151d;--line:#232b38;--text:#e6edf5;--sub:#8b97a8;--dim:#5d6a7c;--amber:#f0b90b;--up:#f6465d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 24px;max-width:560px;width:100%}
+h1{margin:0 0 6px;font-size:19px;letter-spacing:.5px}
+.sub{color:var(--sub);font-size:12px;margin-bottom:18px}
+.addr{background:#0b0f15;border:1px solid var(--line);border-radius:9px;padding:13px 14px;font:13px/1.5 Consolas,Menlo,monospace;word-break:break-all;color:var(--amber);margin-bottom:14px}
+.btn{display:block;text-align:center;background:var(--amber);color:#181000;font-weight:700;padding:12px;border-radius:9px;text-decoration:none;margin-bottom:10px}
+.btn.ghost{background:transparent;color:var(--sub);border:1px solid var(--line);font-weight:400;padding:9px}
+.status{color:var(--sub);font-size:12px;margin-top:14px;line-height:1.9}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.dot.ok{background:#16c784} .dot.bad{background:var(--up)}
+.tip{margin-top:16px;padding-top:14px;border-top:1px dashed #202734;color:var(--dim);font-size:12px;line-height:1.8}
+.cd{color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>A股战法自动选股终端</h1>
+  <div class="sub">固定入口 · 每次打开都指向当天最新的服务器地址</div>
+  <div class="addr" id="addr">https://less-literacy-somebody-logged.trycloudflare.com</div>
+  <a class="btn" href="https://less-literacy-somebody-logged.trycloudflare.com" id="go">进入选股终端</a>
+  <a class="btn ghost" href="https://less-literacy-somebody-logged.trycloudflare.com/api/state" id="chk">先测一下通不通</a>
+  <div class="status">
+    <div><span class="dot bad"></span>地址暂不可用，检查本机服务是否在跑</div>
+    <div>页面更新时间：2026-12-03 09:38:04</div>
+    <div id="timer" class="cd"></div>
+  </div>
+  <div class="tip">
+    这个页面只做一件事：告诉你今天的地址，然后自动跳过去。<br>
+    免费的临时隧道每天重启会换地址，入口不变，地址由本地程序自动更新到本页。<br>
+    打不开时先确认家里那台电脑的开机、程序在跑。
+  </div>
+</div>
+<script>
+var target = document.getElementById('addr').innerText.trim();
+var left = 3;
+var t = document.getElementById('timer');
+function tick(){
+  if(left<=0){ location.href = target; return; }
+  t.innerText = left + ' 秒后自动进入（点上面按钮可立即进入）';
+  left--; setTimeout(tick, 1000);
+}
+tick();
+</script>
+</body>
+</html>
